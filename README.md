@@ -25,10 +25,10 @@ Provisionar e manter o PostgreSQL gerenciado usado pela aplicação e pela Funct
 
 | Branch | Ambiente | Deploy |
 | --- | --- | --- |
-| `staging` | homologação (schema `homolog`) | automático após merge |
-| `main` | produção (schema `production`) | automático após merge |
+| `staging` | homologação (schema `homolog`) | automático a cada push |
+| `main` | produção (schema `production`) | automático após merge do Pull Request |
 
-As duas branches são protegidas e alteradas somente por Pull Request. A instância é compartilhada entre os ambientes para reduzir custo.
+`staging` é a branch de trabalho e recebe os commits diretamente; `main` é protegida e recebe alterações somente por Pull Request de `staging`. Nenhuma das duas aceita force push ou deleção. A instância é compartilhada entre os ambientes para reduzir custo.
 
 ## Repositórios relacionados
 
