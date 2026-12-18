@@ -51,7 +51,7 @@ flowchart LR
         MAIN["merge em main<br/>environment production"]
     end
 
-    subgraph AWS["Conta AWS (us-east-1)"]
+    subgraph AWS["Conta AWS (us-east-2)"]
         OIDC["IAM OIDC provider"]
         PLAN["Role tc-oficina-infra-db-plan<br/>ReadOnlyAccess + lock do state"]
         HOM["Role tc-oficina-infra-db-homolog"]
