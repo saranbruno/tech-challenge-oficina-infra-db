@@ -2,6 +2,7 @@
 *.tfstate
 *.tfstate.*
 *.tfplan
+tfplan
 crash.log
 crash.*.log
 override.tf
@@ -10,7 +11,8 @@ override.tf.json
 *_override.tf.json
 .terraformrc
 terraform.rc
-*.auto.tfvars
+*.tfvars
+!*.tfvars.example
 secret.env
 kubeconfig
 *.pem
