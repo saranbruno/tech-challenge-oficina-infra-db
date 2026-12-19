@@ -76,6 +76,7 @@ jobs:
           - production
     env:
       TF_STATE_BUCKET: ${{ secrets.TF_STATE_BUCKET }}
+      TF_VAR_state_bucket: ${{ secrets.TF_STATE_BUCKET }}
       STACK_DIR: environments/${{ matrix.stack }}
       STACK: ${{ matrix.stack }}
     steps:
@@ -111,6 +112,7 @@ jobs:
       id-token: write
     env:
       TF_STATE_BUCKET: ${{ secrets.TF_STATE_BUCKET }}
+      TF_VAR_state_bucket: ${{ secrets.TF_STATE_BUCKET }}
     steps:
       - name: Obter codigo
         uses: actions/checkout@v7
@@ -149,6 +151,7 @@ jobs:
       id-token: write
     env:
       TF_STATE_BUCKET: ${{ secrets.TF_STATE_BUCKET }}
+      TF_VAR_state_bucket: ${{ secrets.TF_STATE_BUCKET }}
     steps:
       - name: Obter codigo
         uses: actions/checkout@v7
