@@ -60,6 +60,9 @@ jobs:
       - name: Executar tflint
         run: tflint --recursive --format compact
 
+      - name: Verificar scripts
+        run: shellcheck scripts/*.sh k8s/*.sh
+
   plan:
     name: Plan ${{ matrix.stack }}
     if: github.event_name == 'pull_request'
@@ -140,6 +143,9 @@ jobs:
           terraform -chdir=environments/homolog plan -lock-timeout=5m -no-color -out=tfplan
           terraform -chdir=environments/homolog apply -lock-timeout=5m -no-color tfplan
 
+      - name: Provisionar schema de homologacao
+        run: ./scripts/provision-schema.sh environments/homolog
+
   production:
     name: Deploy producao
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
@@ -179,3 +185,6 @@ jobs:
           terraform -chdir=environments/production init -backend-config="bucket=$TF_STATE_BUCKET" -backend-config="key=$STATE_PREFIX/production/terraform.tfstate"
           terraform -chdir=environments/production plan -lock-timeout=5m -no-color -out=tfplan
           terraform -chdir=environments/production apply -lock-timeout=5m -no-color tfplan
+
+      - name: Provisionar schema de producao
+        run: ./scripts/provision-schema.sh environments/production
