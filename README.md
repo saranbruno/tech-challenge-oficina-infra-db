@@ -172,4 +172,12 @@ A ordem de destroy é inversa à de criação: `homolog` e `production` antes de
 
 ## Situação
 
-Pipelines Terraform implementados no Dia 2 da Fase 3. Instância RDS, credenciais por ambiente e Job de provisionamento implementados no Dia 4.
+Pipelines Terraform implementados no Dia 2 da Fase 3. Instância RDS, credenciais por ambiente e Job de provisionamento implementados no Dia 4 e aplicados em 2026-12-19: o stack compartilhado e `production` pela `main`, `homolog` pela `staging`.
+
+Validação na AWS em 2026-12-19:
+
+- `describe-db-instances`: `available`, PostgreSQL 18.7, `db.t4g.micro`, gp3 de 20 GiB, `StorageEncrypted: true`, `PubliclyAccessible: false`, `MultiAZ: false`, parameter group `in-sync`, log `postgresql` exportado e senha mestre `active` no Secrets Manager; as subnets do DB subnet group têm somente a rota local da VPC; o Security Group aceita 5432 apenas do Security Group do cluster e do da Function;
+- Job `Complete` em `homolog` e em `production`, e de novo em `homolog` numa reexecução sem alterações;
+- pod temporário em `homolog` com as credenciais do ambiente: sessão TLSv1.3 (`TLS_AES_256_GCM_SHA384`) com `sslmode=verify-full`; a role da aplicação escreve no schema `homolog` e recebe `permission denied` nos schemas `production` e `public` e ao criar database; a role da Function lê, recebe `cannot execute INSERT in a read-only transaction` e não acessa `production`; a conexão sem TLS é recusada com `no pg_hba.conf entry ... no encryption`.
+
+O Security Group do VPC Endpoint do Secrets Manager, mantido no `infra-k8s`, precisou aceitar 443 a partir do cluster: com DNS privado, todas as chamadas da VPC ao Secrets Manager passam pelo endpoint, e a primeira execução do Job terminou em timeout.
